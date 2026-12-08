@@ -1,0 +1,346 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #faf5f7; 
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #3e2723; 
+  line-height: 1.6;
+}
+
+/* --- Навигация --- */
+.navbar {
+  background-color: #a11d4d; 
+  color: #ffffff;
+  padding: 16px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(161, 29, 77, 0.15);
+}
+
+.navbar a {
+  color: #fce4ec;
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #ffffff;
+}
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 25px;
+  color: #3e2723; 
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* --- Форма добавления задачи --- */
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 2px solid #e1bee7; 
+  border-radius: 12px;
+  font-size: 16px;
+  background-color: #ffffff;
+  color: #3e2723;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:focus {
+  border-color: #d81b60; 
+  box-shadow: 0 0 0 4px rgba(216, 27, 96, 0.1);
+}
+
+input::placeholder {
+  color: #a1887f;
+}
+
+/* --- Кнопки --- */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d81b60, #a11d4d);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(216, 27, 96, 0.4);
+  opacity: 1;
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 5px rgba(216, 27, 96, 0.3);
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  background: #ffffff;
+  color: #a11d4d;
+  border: 1px solid #e1bee7;
+  box-shadow: none;
+  padding: 8px 16px;
+  border-radius: 20px; 
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filters button:hover {
+  background: #fce4ec;
+  border-color: #d81b60;
+}
+
+.filters button.active {
+  background: #d81b60;
+  color: white;
+  border-color: #d81b60;
+}
+
+/* --- Список задач --- */
+.task-list {
+  display: grid;
+  gap: 12px;
+}
+
+.task-item {
+  background: #ffffff;
+  padding: 18px 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(62, 39, 35, 0.05);
+  border-left: 5px solid #e1bee7; 
+  transition: all 0.2s ease;
+}
+
+.task-item:hover {
+  box-shadow: 0 4px 12px rgba(62, 39, 35, 0.1);
+  border-left-color: #d81b60; 
+  transform: translateX(2px);
+}
+
+/* Кнопки внутри задач (удалить, готово) */
+.task-item button {
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #fce4ec;
+  color: #a11d4d;
+  box-shadow: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.task-item button:hover {
+  background: #f8bbd0;
+  color: #d81b60;
+}
+
+.task-item button.delete {
+  background: #ffffff;
+  color: #d81b60;
+  border: 1px solid #e1bee7;
+}
+.task-item button.delete:hover {
+  background: #ffebee;
+  border-color: #d81b60;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #a1887f;
+  opacity: 0.7;
+}
+
+.completed .task-text {
+    font-style: italic;
+}
+
+/* --- Статистика --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.stats div {
+  background: linear-gradient(145deg, #ffffff, #fce4ec);
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  border: 1px solid #f8bbd0;
+  box-shadow: 0 4px 15px rgba(216, 27, 96, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.stats div:hover {
+  transform: translateY(-3px);
+}
+
+.stats h2 {
+  font-size: 36px;
+  background: linear-gradient(135deg, #d81b60, #a11d4d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .task-form {
+    flex-direction: column;
+  }
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .navbar a {
+    margin: 0 10px;
+  }
+}
+/* --- Стили для навбара с новыми ссылками --- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #fce4ec;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+/* --- Страница скрытых задач --- */
+.hidden-item {
+  background-color: #fdf5f7;
+  border-left: 5px solid #a1887f;
+  opacity: 0.95;
+}
+
+.hidden-item:hover {
+  border-left-color: #d81b60;
+  background-color: #ffffff;
+}
+
+.hidden-item .completed {
+  text-decoration: line-through;
+  color: #a1887f;
+  font-style: italic;
+}
+
+.priority-badge {
+  display: inline-block;
+  font-size: 12px;
+  margin-left: 12px;
+  padding: 3px 10px;
+  background-color: #e1bee7;
+  color: #3e2723;
+  border-radius: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.hide-btn {
+  background-color: #e1bee7;
+  color: #3e2723;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+.hide-btn:hover {
+  background-color: #d81b60;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(216, 27, 96, 0.3);
+}
+
+.unhide-btn {
+  background: linear-gradient(135deg, #d81b60, #a11d4d);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(216, 27, 96, 0.25);
+}
+
+.unhide-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(216, 27, 96, 0.4);
+}
+
+.empty-message {
+  text-align: center;
+  color: #a1887f;
+  margin-top: 40px;
+  font-size: 16px;
+  font-style: italic;
+  padding: 30px;
+  background-color: #fdf5f7;
+  border-radius: 12px;
+  border: 1px dashed #e1bee7;
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 12px;
+  }
+  .nav-links a {
+    font-size: 13px;
+  }
+}
